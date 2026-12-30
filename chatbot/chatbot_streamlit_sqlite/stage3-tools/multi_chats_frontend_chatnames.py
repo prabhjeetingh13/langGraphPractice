@@ -11,7 +11,10 @@ def generate_thread_id():
 def add_thread(thread_id,chat_name = 'empty chat'):
      if thread_id not in st.session_state['chat_threads']:
           save_conversation(thread_id, chat_name)
-          st.session_state['chat_threads'][thread_id] = chat_name
+          st.session_state['chat_threads'] = {
+               thread_id : chat_name,
+               **st.session_state['chat_threads']
+          }
 
 def new_chat():
      thread_id = generate_thread_id()
